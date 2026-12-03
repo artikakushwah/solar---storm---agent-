@@ -111,9 +111,6 @@ app/
     └── agent.py          # Intent detection and orchestration
 ```
 
-## Screenshots
-
-_Add a Swagger UI screenshot and an example `/ask` response here._
 
 ## Limitations
 
