@@ -68,7 +68,21 @@ Response (shortened):
   "answer": "No, there isn't a solar storm at the moment. The Kp index is 1.0 ..."
 }
 ```
+## Automation with n8n
 
+An n8n workflow checks the agent on a schedule, alerts me on Telegram when conditions are not calm, and logs every check to Google Sheets.
+
+```
+Schedule (every 30 min) -> GET /status -> IF danger_level != low -> Telegram alert
+                                  |
+                                  +-> Google Sheets (append row)
+```
+
+- **Telegram alert** only fires when the rule-based danger level is moderate or high.
+- **Google Sheets log** records every check (time, Kp, G-scale, flare class, danger level), which builds a small time-series dataset for analysis.
+- The workflow runs locally, so FastAPI and n8n both need to be running.
+
+![n8n workflow](docs/n8n-workflow.png)
 ## Setup (Windows)
 
 ```powershell
@@ -124,3 +138,4 @@ app/
 - [ ] NASA DONKI integration (CMEs and flare history)
 - [ ] Knowledge base for explainer questions
 - [ ] Tests for the rules layer
+- [x] n8n workflow: scheduled checks with Telegram alerts and Google Sheets logging
